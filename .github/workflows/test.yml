@@ -34,6 +34,13 @@ jobs:
         run: |
           pip install -Ur requirements.txt coveralls
           python setup.py develop
+      - name: Diagnose lint checkout
+        run: |
+          git rev-parse HEAD
+          git status --short --untracked-files=all
+          git ls-files -- thefuck/rules/git_direct_commit.py tests/rules/test_edit_filename.py
+          find . -name git_direct_commit.py -o -name test_edit_filename.py
+          nl -ba tests/rules/test_edit_filename.py | sed -n '1,16p'
       - name: Lint
         if: matrix.os == 'ubuntu-22.04' && matrix.python-version == env.PYTHON_LATEST
         run: flake8

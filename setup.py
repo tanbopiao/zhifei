@@ -2,7 +2,6 @@
 from setuptools import setup, find_packages
 import sys
 import os
-import fastentrypoints
 
 
 try:
@@ -48,13 +47,13 @@ extras_require = {':python_version<"3.4"': ['pathlib2'],
 if sys.platform == "win32":
     scripts = ['scripts\\fuck.bat', 'scripts\\fuck.ps1']
     entry_points = {'console_scripts': [
-                  'thefuck = thefuck.entrypoints.main:main',
-                  'thefuck_firstuse = thefuck.entrypoints.not_configured:main']}
+        'thefuck = thefuck.entrypoints.main:main',
+        'thefuck_firstuse = thefuck.entrypoints.not_configured:main']}
 else:
     scripts = []
     entry_points = {'console_scripts': [
-                  'thefuck = thefuck.entrypoints.main:main',
-                  'fuck = thefuck.entrypoints.not_configured:main']}
+        'thefuck = thefuck.entrypoints.main:main',
+        'fuck = thefuck.entrypoints.not_configured:main']}
 
 setup(name='zhifei',
       version=VERSION,

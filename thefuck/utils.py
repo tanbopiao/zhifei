@@ -144,7 +144,6 @@ def get_all_executables():
             return fallback
 
     cache_path = _get_executables_cache_path()
-    # Respect the test-suite cache switch so tests always scan PATH.
     use_cache = not cache.disabled
     if use_cache:
         try:
@@ -156,12 +155,7 @@ def get_all_executables():
             pass
 
     tf_alias = get_alias()
-    try:
-        from . import const as _const
-        tf_entry_points = (['thefuck', tf_alias]
-                           + list(_const.DEFAULT_EXTRA_ALIASES))
-    except Exception:
-        tf_entry_points = ['thefuck', tf_alias]
+    tf_entry_points = ['thefuck', 'fuck']
 
     bins = [exe.name.decode('utf8') if six.PY2 else exe.name
             for path in os.environ.get('PATH', '').split(os.pathsep)
