@@ -1,6 +1,5 @@
-import os
-
 import pytest
+import os
 
 from thefuck.rules.edit_filename import EDITORS, get_new_command, match
 from thefuck.types import Command

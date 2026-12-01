@@ -45,6 +45,15 @@ def git_command():
     return "* master"
 
 
+@pytest.fixture
+def git_comit_error():
+    return """git: 'comit' is not a git command. See 'git --help'.
+
+The most similar command is
+commit
+"""
+
+
 def test_match(git_not_command, git_command, git_not_command_one_of_this, git_not_command_closest, git_not_command_uncommon):
     assert match(Command('git brnch', git_not_command))
     assert match(Command('git st', git_not_command_one_of_this))
@@ -60,7 +69,7 @@ def test_match(git_not_command, git_command, git_not_command_one_of_this, git_no
 
 
 def test_get_new_command(git_not_command, git_not_command_one_of_this,
-                         git_not_command_closest, git_not_command_uncommon):
+                         git_not_command_closest, git_not_command_uncommon, git_comit_error):
     assert (get_new_command(Command('git brnch', git_not_command))
             == ['git branch'])
     assert (get_new_command(Command('git st', git_not_command_one_of_this))
@@ -72,3 +81,6 @@ def test_get_new_command(git_not_command, git_not_command_one_of_this,
             == ['git log'])
     assert (get_new_command(Command('git lock --help', git_not_command_uncommon))
             == ['git log --help'])
+
+    assert (get_new_command(Command('git comit', git_comit_error))
+            == ['git commit'])
