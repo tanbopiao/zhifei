@@ -1,6 +1,6 @@
 # 知非 (Zhifei)
 
-![upstream](https://github.com/nvbn/thefuck) · license `MIT` · community preservation fork
+[upstream](https://github.com/nvbn/thefuck) · license `MIT` · community preservation fork
 
 
 **A community revival of [nvbn/thefuck](https://github.com/nvbn/thefuck) — where the community's fixes finally merge.**
