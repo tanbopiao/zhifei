@@ -1,7 +1,8 @@
-def match(command):
-    if command.script_parts and '&&' not in command.script_parts and command.script_parts[0] == 'su':
-        return False
+from thefuck.utils import for_app
 
+
+@for_app('sudo')
+def match(command):
     return 'command not found: sudo' in command.output.lower()
 
 
