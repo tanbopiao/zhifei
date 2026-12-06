@@ -128,3 +128,6 @@
 - **2026-12-01** — 第九批重构吸收（宗源令「继续吸收重构批次7个PR收尾」）：重构桶 7 PR 全部收口——吸收 7（#873 yield from、#964 dnf uninstall→remove（原 PR 语法错误按意图重写）、#987 brew 辅助函数迁 specific/brew.py（保留本仓路径与完整兜底清单，原 PR 环境依赖测试不采纳）、#995 调试日志瘦身、#1297 upper_to_lower_case 新规则（原 PR 测试 cd 用例必挂已修）、#1311 git_direct_commit 新规则、#1331 圈复杂度重构）。全量回归 **2176 passed / 47 skipped**（净增 14 用例：新规则 10+3、dnf 映射 1）。**分诊矩阵 156 个 PR 至此全部收口**。
 
 > 锚定更正（2026-12-06）：安全桶原记「28 PR 全部收口」，复核发现 #804（afwilkin，Fix git commit）实未落码，本账本原无其条目。更正为 27/28 已落码，#804 待吸收候令。触发来源：ProfessorTom zhifei PR #3 与上游 #1638 批评。
+
+- **2026-12-07** — 上游 #1006（moore3071，Fallback to su if sudo doesn't exist）按 scorphus 审查意见补齐收尾（宗源令「按他的要求全部补齐，全面测试收尾」）：su.py 改用 `@for_app('sudo')`（采纳 scorphus 建议，替换手写 script_parts 守卫，空命令建议 `su -c ""` 的边角随之消除）；fish（< 3.0）`and` 链式命令行为以测试固化；test_su.py / test_sudo.py 按 scorphus 要求全量参数化并补齐 script_parts、`&&` 链式与已加 sudo 前缀守卫覆盖。全量回归 **2194 passed / 47 skipped**，flake8 干净。触发来源：ProfessorTom zhifei PR #3 指出 #1006 原样合入未落实审查意见。
+| 上游 #1006（moore3071） | su 规则（sudo 缺失时回退 su），按 scorphus 审查意见补齐后收口 | ✅ 已吸收并补齐（2026-12-07，提交 8d6d139） | thefuck/rules/su.py + tests/rules/test_su.py、test_sudo.py |
