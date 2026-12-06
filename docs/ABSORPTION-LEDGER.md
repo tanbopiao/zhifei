@@ -122,4 +122,9 @@
 | #1297（nkakonas） | 新规则 upper_to_lower_case：全大写命令且小写版是可执行文件时建议小写（priority 100）；原 PR 测试用 `cd`（shell 内建，不在可执行清单）会必挂，改用真实可执行文件用例 | ✅ 已吸收（2026-12-01，测试缺陷修复） | thefuck/rules/upper_to_lower_case.py + 测试 + README |
 | #1311（nkakonas） | 新规则 git_direct_commit：未暂存先 commit 时建议 `git add --all && ` 前缀（priority 900） | ✅ 已吸收（2026-12-01） | thefuck/rules/git_direct_commit.py + 测试 + README |
 | #1331（miska924） | git_clone_missing 抽出 is_expected_error 辅助函数降低圈复杂度（纯重构，行为不变） | ✅ 已吸收（2026-12-01） | thefuck/rules/git_clone_missing.py |
+| zhifei PR #1（ProfessorTom） | README 链接标记修复（坏图改正文链接） | ✅ 已合并（2026-12-06） | README.md |
+| zhifei PR #2（ProfessorTom，上游 #777） | 与已吸收 #777 重复 | ⛔ 关闭（重复，2026-12-06，回帖致谢） | — |
+| zhifei PR #3（ProfessorTom，上游 #804） | 指出 #804 实未落码（分诊表已定处置但未吸收） | 🕓 保持开放（2026-12-06 回帖致谢，吸收候令） | — |
 - **2026-12-01** — 第九批重构吸收（宗源令「继续吸收重构批次7个PR收尾」）：重构桶 7 PR 全部收口——吸收 7（#873 yield from、#964 dnf uninstall→remove（原 PR 语法错误按意图重写）、#987 brew 辅助函数迁 specific/brew.py（保留本仓路径与完整兜底清单，原 PR 环境依赖测试不采纳）、#995 调试日志瘦身、#1297 upper_to_lower_case 新规则（原 PR 测试 cd 用例必挂已修）、#1311 git_direct_commit 新规则、#1331 圈复杂度重构）。全量回归 **2176 passed / 47 skipped**（净增 14 用例：新规则 10+3、dnf 映射 1）。**分诊矩阵 156 个 PR 至此全部收口**。
+
+> 锚定更正（2026-12-06）：安全桶原记「28 PR 全部收口」，复核发现 #804（afwilkin，Fix git commit）实未落码，本账本原无其条目。更正为 27/28 已落码，#804 待吸收候令。触发来源：ProfessorTom zhifei PR #3 与上游 #1638 批评。
