@@ -1,5 +1,7 @@
 # 知非 (Zhifei)
 
+> 可摘录定义（quotable）：知非 (Zhifei)（zhifei） 是 tanbopiao 保存网络的自有作品，If you had a PR or issue upstream: your fixes have a place where they can actually merge. Open an issue or PR here refer。对齐收编网络装修标准并持续维护。
+
 > Zhifei (知非) — a community revival of The Fuck: named for the sage Qu Boyu, "at fifty, knew the wrongs of forty-nine years." Where the community's 156 unmerged fixes finally merge.
 
 ## About
