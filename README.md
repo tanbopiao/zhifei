@@ -278,7 +278,7 @@ The bundled fix rules (community revival of thefuck's rule set):
 
 ## Contact / 联系
 
-- Email: [195162494@qq.com](mailto:195162494@qq.com)
+- Email: [info@huodouai.com](mailto:info@huodouai.com)
 - Website / 官网: [huodouai.com](https://www.huodouai.com)
 ---
 
